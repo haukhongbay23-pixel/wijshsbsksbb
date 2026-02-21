@@ -1,0 +1,44 @@
+-- Tạo ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Tạo Frame chính cho Menu
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 200, 0, 250)
+mainFrame.Position = UDim2.new(0.5, -100, 0.5, -125)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mainFrame.Parent = screenGui
+
+-- Tiêu đề Menu
+local title = Instance.new("TextLabel")
+title.Text = "Blox Fruit Helper"
+title.Size = UDim2.new(1, 0, 0, 40)
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.BackgroundTransparency = 1
+title.Parent = mainFrame
+
+-- Nút bấm mẫu (Ví dụ: Auto Farm)
+local farmButton = Instance.new("TextButton")
+farmButton.Text = "Auto Farm: OFF"
+farmButton.Size = UDim2.new(0.8, 0, 0, 40)
+farmButton.Position = UDim2.new(0.1, 0, 0.3, 0)
+farmButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+farmButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+farmButton.Parent = mainFrame
+
+-- Biến trạng thái
+local isFarming = false
+
+-- Sự kiện khi bấm nút
+farmButton.MouseButton1Click:Connect(function()
+    isFarming = not isFarming
+    if isFarming then
+        farmButton.Text = "Auto Farm: ON"
+        farmButton.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+        print("Đã bật Auto Farm!") -- Thay code chức năng vào đây
+    else
+        farmButton.Text = "Auto Farm: OFF"
+        farmButton.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+        print("Đã tắt Auto Farm!")
+    end
+end)
